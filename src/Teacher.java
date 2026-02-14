@@ -8,12 +8,16 @@ public class Teacher extends Person {
 
     @Override
     public void displayInfo() {
-        System.out.println("Teacher " + name + " " + surname + " is " + age);
+        System.out.println(
+                "Teacher " + getName() + " " + getSurname() + " is " + getAge()
+        );
     }
 
     @Override
     public String toString() {
-        return "Teacher{name='" + name + "', surname='" + surname + "', age=" + age + "}";
+        return "Teacher{name='" + getName() +
+                "', surname='" + getSurname() +
+                "', age=" + getAge() + "}";
     }
 
     @Override
@@ -21,14 +25,15 @@ public class Teacher extends Person {
         if (this == o) return true;
         if (!(o instanceof Teacher)) return false;
         Teacher t = (Teacher) o;
-        return age == t.age &&
-                name.equals(t.name) &&
-                surname.equals(t.surname);
+        return getAge() == t.getAge()
+                && getName().equals(t.getName())
+                && getSurname().equals(t.getSurname());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, surname, age);
+        return Objects.hash(getName(), getSurname(), getAge());
     }
 }
+
 

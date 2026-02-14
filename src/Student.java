@@ -1,17 +1,21 @@
 import java.util.Objects;
 
 public class Student extends Person {
+
     public Student(String name, String surname, int age) {
-        super(name, surname,age);
+        super(name, surname, age);
     }
+
     @Override
     public void displayInfo() {
-        System.out.println("Student " + name + " " + surname + " is " + age);
+        System.out.println(
+                "Student " + getName() + " " + getSurname() + " is " + getAge()
+        );
     }
 
     @Override
     public String toString() {
-        return "Student: " + name + " " + surname + ", age " + age;
+        return "Student: " + getName() + " " + getSurname() + ", age " + getAge();
     }
 
     @Override
@@ -19,11 +23,13 @@ public class Student extends Person {
         if (this == o) return true;
         if (!(o instanceof Student)) return false;
         Student s = (Student) o;
-        return age == s.age && name.equals(s.name) && surname.equals(s.surname);
+        return getAge() == s.getAge()
+                && getName().equals(s.getName())
+                && getSurname().equals(s.getSurname());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, surname, age);
+        return Objects.hash(getName(), getSurname(), getAge());
     }
 }
